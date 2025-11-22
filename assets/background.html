@@ -1,0 +1,116 @@
+<style>
+/* 🌍 GAIA — The Living Earth Background */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #00111a 0%, #000 100%);
+  font-family: "Poppins", sans-serif;
+  color: white;
+}
+
+@keyframes auroraFlow {
+  0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+  50% { background-position: 100% 50%; filter: hue-rotate(180deg); }
+  100% { background-position: 0% 50%; filter: hue-rotate(360deg); }
+}
+
+.aurora {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: linear-gradient(270deg,
+    rgba(0,255,150,0.25),
+    rgba(0,140,255,0.3),
+    rgba(255,0,200,0.2),
+    rgba(0,255,150,0.25)
+  );
+  background-size: 400% 400%;
+  animation: auroraFlow 20s ease infinite;
+  z-index: -3;
+  mix-blend-mode: screen;
+  filter: blur(80px);
+}
+
+.stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: transparent;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 3px 3px, 2px 2px;
+  background-position: 0 0, 50px 50px;
+  animation: twinkle 12s linear infinite;
+  z-index: -2;
+  opacity: 0.6;
+}
+
+@keyframes twinkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); opacity: 0.7; }
+}
+
+.earth-glow {
+  position: fixed;
+  bottom: -80px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(circle at top, rgba(0,255,200,0.6), transparent 70%);
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  animation: floatUp 15s linear infinite;
+  filter: blur(2px);
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+h1, h2, h3, .stTextInput label, .stTextArea label {
+  text-shadow: 0 0 10px #00ffaa, 0 0 20px #0088ff;
+}
+
+.stApp {
+  background: transparent !important;
+  color: #e6fff7;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,255,150,0.5);
+  border-radius: 10px;
+}
+</style>
+
+<!-- 🌍 BACKGROUND LAYERS -->
+<div class="aurora"></div>
+<div class="stars"></div>
+<div class="earth-glow"></div>
+
+<script>
+for (let i = 0; i < 40; i++) {
+  const p = document.createElement("div");
+  p.classList.add("particle");
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDelay = Math.random() * 15 + "s";
+  p.style.animationDuration = 10 + Math.random() * 10 + "s";
+  document.body.appendChild(p);
+}
+</script>
